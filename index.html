@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101321">
+  <meta name="description" content="The portfolio of an AI software engineering student at Maestro University, building automation and AI integrations and publishing Unity assets as Death2Pink.">
+  <title>Steady Software Solutions | AI, Automation & Unity</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101321;
+      --panel: #171b2d;
+      --panel-soft: #1d2236;
+      --text: #f3f5ff;
+      --muted: #a7aec4;
+      --line: rgba(192, 202, 255, .13);
+      --blue: #88a5ff;
+      --mint: #78e6c1;
+      --pink: #f5a3d2;
+      --max: 1100px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 86% 5%, rgba(116, 95, 209, .2), transparent 34rem), var(--bg);
+      color: var(--text);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 25px; }
+    .brand { display: flex; gap: 11px; align-items: center; text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark { display: grid; width: 38px; aspect-ratio: 1; place-items: center; border: 1px solid rgba(120, 230, 193, .4); border-radius: 12px; color: var(--mint); background: rgba(120, 230, 193, .08); }
+    nav { display: flex; flex-wrap: wrap; gap: 22px; }
+    nav a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+    nav a:hover { color: var(--text); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: 55px; align-items: center; padding-block: 75px 96px; }
+    .eyebrow { color: var(--mint); font-size: .78rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { max-width: 720px; margin: 16px 0 20px; font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1.03; letter-spacing: -.065em; }
+    h1 span { color: var(--blue); }
+    .lead { max-width: 620px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button { display: inline-flex; min-height: 47px; align-items: center; justify-content: center; padding: 0 18px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; font-weight: 700; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); border-color: rgba(136, 165, 255, .7); }
+    .button.primary { border-color: transparent; background: var(--mint); color: #0e1b1a; }
+    .button.primary:hover { background: #9af0d2; }
+    .hero-card { position: relative; overflow: hidden; padding: 27px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(145deg, rgba(136, 165, 255, .12), transparent 58%), var(--panel); box-shadow: 0 24px 70px rgba(0, 0, 0, .22); }
+    .hero-card::after { position: absolute; top: -50px; right: -40px; width: 170px; aspect-ratio: 1; border: 1px solid rgba(245, 163, 210, .23); border-radius: 50%; content: ""; box-shadow: 0 0 0 22px rgba(245, 163, 210, .035), 0 0 0 45px rgba(245, 163, 210, .025); }
+    .card-label { color: var(--muted); font-size: .78rem; letter-spacing: .11em; text-transform: uppercase; }
+    .card-title { margin: 9px 0 19px; font-size: 1.5rem; letter-spacing: -.04em; }
+    .status { display: flex; gap: 10px; align-items: center; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    .status-dot { width: 9px; aspect-ratio: 1; border-radius: 50%; background: var(--mint); box-shadow: 0 0 14px rgba(120, 230, 193, .7); }
+    section { padding-block: 60px; scroll-margin-top: 22px; }
+    .section-head { max-width: 650px; margin-bottom: 28px; }
+    h2 { margin: 7px 0 10px; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; letter-spacing: -.05em; }
+    .section-head p, .card p { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: rgba(23, 27, 45, .82); }
+    .card h3 { margin: 0 0 9px; font-size: 1.12rem; }
+    .card p { margin: 0; }
+    .icon { display: grid; width: 42px; aspect-ratio: 1; place-items: center; margin-bottom: 17px; border-radius: 12px; background: rgba(136, 165, 255, .12); color: var(--blue); font-size: 1.2rem; }
+    .roadmap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: step; }
+    .roadmap .card { position: relative; padding-top: 61px; }
+    .roadmap .card::before { position: absolute; top: 22px; left: 23px; display: grid; width: 26px; aspect-ratio: 1; place-items: center; border: 1px solid rgba(120, 230, 193, .45); border-radius: 50%; color: var(--mint); content: counter(step); counter-increment: step; font-size: .8rem; font-weight: 700; }
+    .placeholder { color: #d3b8df !important; }
+    .venture { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 25px; padding: 30px; border: 1px solid rgba(120, 230, 193, .2); border-radius: 18px; background: linear-gradient(120deg, rgba(120, 230, 193, .08), rgba(136, 165, 255, .07)), var(--panel); }
+    .venture h3 { margin: 0 0 8px; font-size: 1.4rem; }
+    .venture p { max-width: 690px; margin: 0; color: var(--muted); }
+    .asset-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; }
+    .asset-link p { max-width: 700px; }
+    footer { display: flex; justify-content: space-between; gap: 18px; margin-top: 55px; padding-block: 25px 35px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    footer a { color: var(--text); text-decoration-color: var(--blue); text-underline-offset: 4px; }
+    @media (max-width: 760px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      nav { gap: 14px; }
+      .hero { grid-template-columns: 1fr; gap: 30px; padding-block: 52px 65px; }
+      .roadmap { grid-template-columns: 1fr; }
+      .venture { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(var(--max), calc(100% - 28px)); }
+      .grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+      .asset-link { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#home" aria-label="Steady Software Solutions home"><span class="brand-mark" aria-hidden="true">SS</span><span>Steady Software Solutions</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#progress">Academic progress</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#work">What I offer</a>
+    </nav>
+  </header>
+  <main>
+    <section class="wrap hero" id="home" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">AI · Software · Creative technology</div>
+        <h1 id="hero-title">Building a future in <span>intelligent software.</span></h1>
+        <p class="lead">I’m an AI Software Engineering student at Maestro University, growing my skills and turning ideas into practical technology. I’m also building Steady Software Solutions to help people explore automation and AI integration.</p>
+        <div class="actions">
+          <a class="button primary" href="#work">Explore my work <span aria-hidden="true">&nbsp;↘</span></a>
+          <a class="button" href="https://www.facebook.com/steadys software solutions" target="_blank" rel="noopener noreferrer">Connect on Facebook</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Current focus">
+        <div class="card-label">Current chapter</div>
+        <div class="card-title">Learning. Building. Sharing.</div>
+        <p class="lead">Combining academic growth in AI software engineering with a hands-on interest in automation, integration, and Unity development.</p>
+        <div class="status"><span class="status-dot" aria-hidden="true"></span> Open to learning and collaboration</div>
+      </aside>
+    </section>
+
+    <section class="wrap" id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <div class="eyebrow">A little about me</div>
+        <h2 id="about-title">Curiosity, with a plan.</h2>
+        <p>My goal is to keep building a strong foundation in software and AI, then apply what I learn to useful projects, creative tools, and real-world workflows.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="icon" aria-hidden="true">⌘</div><h3>AI software engineering</h3><p>Studying at Maestro University and developing my understanding of how software and AI can solve practical problems.</p></article>
+        <article class="card"><div class="icon" aria-hidden="true">✦</div><h3>Independent creator</h3><p>Publishing under the Unity Asset Store publisher name <strong>Death2Pink</strong> and creating a home for future assets and releases.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="progress" aria-labelledby="progress-title">
+      <div class="section-head">
+        <div class="eyebrow">Where I am now</div>
+        <h2 id="progress-title">Academic progress</h2>
+        <p>My academic journey is in progress. I’ll update this snapshot as I complete milestones and take on new projects.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><h3>Program</h3><p>AI Software Engineering student at Maestro University.</p></article>
+        <article class="card"><h3>Current focus</h3><p class="placeholder">Update this section with current courses, skills, or projects.</p></article>
+        <article class="card"><h3>Milestones completed</h3><p class="placeholder">Add completed courses, certificates, projects, or other accomplishments.</p></article>
+        <article class="card"><h3>Next academic goal</h3><p class="placeholder">Add your next course, project, or target completion milestone.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="section-head">
+        <div class="eyebrow">Looking ahead</div>
+        <h2 id="roadmap-title">My roadmap</h2>
+        <p>A living plan for learning, building, and bringing useful ideas to life. The prompts below are ready for your specific milestones.</p>
+      </div>
+      <div class="roadmap">
+        <article class="card"><h3>Learn</h3><p class="placeholder">Add the next skills or academic topics you plan to focus on.</p></article>
+        <article class="card"><h3>Build</h3><p class="placeholder">Add a project you want to design, develop, or release.</p></article>
+        <article class="card"><h3>Share</h3><p class="placeholder">Add a goal for your business, Unity publishing, or community.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <div class="eyebrow">What I offer</div>
+        <h2 id="work-title">Ideas into useful solutions.</h2>
+      </div>
+      <div class="venture">
+        <div><h3>Steady Software Solutions</h3><p>My current business venture focused on helping people explore automation and AI integration. Reach out through Facebook to connect and discuss an idea.</p></div>
+        <a class="button primary" href="https://www.facebook.com/steadys softwaresolution" target="_blank" rel="noopener noreferrer">Visit my Facebook page <span aria-hidden="true">&nbsp;↗</span></a>
+      </div>
+      <article class="card asset-link" style="margin-top:16px">
+        <div><div class="eyebrow">Unity Asset Store</div><h3>Publisher: Death2Pink</h3><p>Explore my publisher name on Unity Asset Store. This link opens a store search for Death2Pink; replace it with your direct publisher page URL if you have one.</p></div>
+        <a class="button" href="https://assetstore.unity.com/?q=Death2Pink" target="_blank" rel="noopener noreferrer">Find my assets <span aria-hidden="true">&nbsp;↗</span></a>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Steady Software Solutions</span>
+    <span>Learning with purpose. Building with intention.</span>
+  </footer>
+</body>
+</html>
